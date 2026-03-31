@@ -1,0 +1,46 @@
+/* ===== BLOOD TYPES COMPATIBILITY ===== */
+.compatibility-section { }
+
+.compat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.compat-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: default;
+}
+
+.compat-card:hover {
+  border-color: rgba(192,21,42,0.4);
+  background: rgba(192,21,42,0.06);
+  transform: translateY(-4px);
+}
+
+.compat-type {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--crimson-light);
+  margin-bottom: 0.8rem;
+}
+
+.compat-info {
+  font-size: 0.75rem;
+  color: var(--warm-gray);
+  line-height: 1.5;
+}
+
+.compat-info strong { color: rgba(250,250,248,0.8); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .compat-grid { grid-template-columns: repeat(2, 1fr); }
+}

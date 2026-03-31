@@ -1,0 +1,35 @@
+/* ===== STATS BAR ===== */
+.stats-bar {
+  background: rgba(192,21,42,0.08);
+  border-top: 1px solid rgba(192,21,42,0.2);
+  border-bottom: 1px solid rgba(192,21,42,0.2);
+  padding: 2rem 3rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  text-align: center;
+}
+
+.stat-number {
+  font-family: 'Syne', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--white);
+  display: block;
+  letter-spacing: -1px;
+}
+
+.stat-number span { color: var(--crimson-light); }
+
+.stat-label {
+  font-size: 0.82rem;
+  color: var(--warm-gray);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 0.3rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .stats-bar { grid-template-columns: repeat(2, 1fr); padding: 2rem 1.5rem; }
+}

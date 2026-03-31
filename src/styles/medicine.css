@@ -1,0 +1,84 @@
+.medicine-section {
+  padding: 4rem 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.medicine-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+/* Genomic */
+.dna-ui {
+  background: rgba(0,0,0,0.3);
+  padding: 1.5rem;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  border-left: 2px solid #8b5cf6;
+}
+.helix {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+.base-pair {
+  background: rgba(139, 92, 246, 0.1);
+  color: #c4b5fd;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.85rem;
+  display: inline-block;
+  text-align: center;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+}
+.base-pair.match {
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+  border-color: rgba(16, 185, 129, 0.3);
+}
+.match-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: #10b981;
+  font-weight: bold;
+}
+.status-indicator.safe {
+  width: 10px; height: 10px; border-radius: 50%; background: #10b981;
+  box-shadow: 0 0 10px #10b981;
+}
+
+/* Biopsy */
+.biopsy-ui {
+  background: rgba(0,0,0,0.3);
+  padding: 1.5rem;
+  border-radius: 8px;
+  border-left: 2px solid #3b82f6;
+}
+.biopsy-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  font-size: 0.75rem;
+  color: #aaa;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding-bottom: 0.5rem;
+}
+.scan-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+  font-size: 0.85rem;
+  padding: 0.5rem;
+  background: rgba(255,255,255,0.02);
+  border-radius: 4px;
+}
+.scan-item .marker { color: #ccc; }
+.scan-item .value.safe { color: #f59e0b; font-weight: bold; }
+.scan-item .value.perfect { color: #10b981; font-weight: bold; }

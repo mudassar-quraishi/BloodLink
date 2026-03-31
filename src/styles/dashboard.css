@@ -1,0 +1,284 @@
+/* ===== DONOR DASHBOARD ===== */
+.dashboard-section { background: rgba(255,255,255,0.015); }
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+/* ===== PROFILE CARD ===== */
+.donor-profile-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.donor-profile-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 80px;
+  background: linear-gradient(135deg, var(--crimson) 0%, #FF4433 100%);
+}
+
+.avatar {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #C0152A, #FF6B2B);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin: 1rem auto 1rem;
+  position: relative;
+  z-index: 1;
+  border: 3px solid rgba(255,255,255,0.2);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.donor-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 0.2rem;
+}
+
+.blood-badge {
+  display: inline-block;
+  background: var(--crimson);
+  color: white;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 8px;
+  margin: 0.5rem 0;
+  box-shadow: 0 2px 10px var(--shadow-red);
+}
+
+.status-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  margin: 1.2rem 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.toggle-switch {
+  width: 48px; height: 26px;
+  background: #4CAF50;
+  border-radius: 13px;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.toggle-switch.off { background: rgba(255,255,255,0.2); }
+
+.toggle-switch::after {
+  content: '';
+  position: absolute;
+  width: 20px; height: 20px;
+  background: white;
+  border-radius: 50%;
+  top: 3px; left: 3px;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+
+.toggle-switch.on::after { transform: translateX(22px); }
+
+.donor-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  margin-top: 1.2rem;
+}
+
+.mini-stat {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px;
+  padding: 0.8rem;
+}
+
+.mini-stat .num {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--crimson-light);
+}
+
+.mini-stat .lbl {
+  font-size: 0.72rem;
+  color: var(--warm-gray);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.timer-card {
+  background: rgba(192,21,42,0.1);
+  border: 1px solid rgba(192,21,42,0.3);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-top: 1rem;
+}
+
+.timer-label {
+  font-size: 0.75rem;
+  color: rgba(250,250,248,0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 0.4rem;
+}
+
+.timer-value {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--crimson-light);
+  letter-spacing: -1px;
+}
+
+.timer-sub {
+  font-size: 0.75rem;
+  color: var(--warm-gray);
+}
+
+/* ===== DASHBOARD MAIN ===== */
+.dashboard-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.dash-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 1.8rem;
+}
+
+.dash-card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ===== REQUESTS ===== */
+.requests-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.request-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  transition: all 0.2s;
+}
+
+.request-item:hover { border-color: rgba(192,21,42,0.3); background: rgba(192,21,42,0.05); }
+
+.req-blood {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--crimson-light);
+  min-width: 40px;
+}
+
+.req-info { flex: 1; }
+.req-name { font-weight: 600; font-size: 0.9rem; }
+.req-location { font-size: 0.8rem; color: var(--warm-gray); }
+
+.req-urgency {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.25rem 0.7rem;
+  border-radius: 100px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.urgent { background: rgba(255,68,68,0.15); color: #FF6B6B; border: 1px solid rgba(255,68,68,0.3); }
+.normal { background: rgba(251,191,36,0.15); color: #FBB924; border: 1px solid rgba(251,191,36,0.3); }
+
+.req-actions { display: flex; gap: 0.5rem; }
+
+.btn-accept {
+  background: rgba(76,175,80,0.15);
+  border: 1px solid rgba(76,175,80,0.4);
+  color: #4CAF50;
+  padding: 0.4rem 1rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-accept:hover { background: rgba(76,175,80,0.25); }
+
+.btn-decline {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--warm-gray);
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-decline:hover { border-color: rgba(255,68,68,0.4); color: #FF6B6B; }
+
+/* ===== BADGES ===== */
+.badges-grid {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  background: rgba(255,255,255,0.04);
+  border-radius: 12px;
+  padding: 0.8rem 1.2rem;
+  min-width: 80px;
+  border: 1px solid rgba(255,255,255,0.06);
+  transition: all 0.2s;
+}
+
+.badge.earned { border-color: rgba(251,191,36,0.4); background: rgba(251,191,36,0.08); }
+.badge:hover { transform: translateY(-3px); }
+.badge-icon { font-size: 1.8rem; }
+.badge-name { font-size: 0.7rem; font-weight: 600; text-align: center; color: var(--warm-gray); }
+.badge.earned .badge-name { color: #FBB924; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .dashboard-grid { grid-template-columns: 1fr; }
+}
